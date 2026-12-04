@@ -3,11 +3,12 @@
   "version": "1.0.1",
   "description": "OpenCode TUI sidebar plugin for real-time context window usage, tokens, cache, cost, and tool call metrics.",
   "type": "module",
-  "main": "./tui.ts",
-  "module": "./tui.ts",
   "exports": {
-    ".": "./tui.ts",
-    "./tui": "./tui.ts"
+    "./tui": {
+      "types": "./dist/tui.d.ts",
+      "import": "./dist/tui.js",
+      "default": "./dist/tui.js"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/build-jsx.mjs",

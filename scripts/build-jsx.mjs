@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -61,8 +61,8 @@ await Promise.all(
       rewriteSpecifiers(transformed),
     );
 
-    // await rm(output.replace(/\.js$/, ".jsx"), { force: true });
-    // await rm(`${output}.map`, { force: true });
+    await rm(output.replace(/\.js$/, ".jsx"), { force: true });
+    await rm(`${output}.map`, { force: true });
 
     if (changed) {
       changedCount++;
@@ -79,7 +79,7 @@ for (const name of ["index", "tui"]) {
   const wrapper = join(root, `${name}.js`);
   const changed = await writeIfChanged(
     wrapper,
-    `export { default } from "./dist/${name}";`,
+    `export { default } from "./dist/${name}.js";`,
   );
 
   if (changed) {
