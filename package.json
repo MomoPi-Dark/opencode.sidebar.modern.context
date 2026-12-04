@@ -35,7 +35,7 @@
     "url": "https://github.com/MomoPi-Dark/opencode-sidebar-modern-context"
   },
   "dependencies": {
-    "@opencode/client": "2.0.27",
+    "@opencode/client": "2.4.1",
     "@opencode/plugin": "2.0.27",
     "@opencode/theme": "2.4.1",
     "@opentui/core": "0.9.9",
