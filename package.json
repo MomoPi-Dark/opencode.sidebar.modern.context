@@ -41,7 +41,7 @@
     "@opentui/core": "0.9.9",
     "@opentui/solid": "0.9.9",
     "@resvg/resvg-js": "^2.6.2",
-    "solid-js": "^1.9.4"
+    "solid-js": "^2.0.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
